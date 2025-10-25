@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Silent Voice Nepal - Youth and Awareness News Platform">
+    <title>Silent Voice Nepal - News Post</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <!-- Website Banner -->
+    <div id="website-banner-container"></div>
+    
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Silent Voice Nepal</a></h1>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search news...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="theme-toggle">
+                    <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="category.html?cat=national">National</a></li>
+                <li><a href="category.html?cat=sports">Sports</a></li>
+                <li><a href="category.html?cat=education">Education</a></li>
+                <li><a href="category.html?cat=entertainment">Entertainment</a></li>
+                <li><a href="category.html?cat=technology">Technology</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <article class="post-detail">
+                <header class="post-header">
+                    <h1 id="post-title">Loading news post...</h1>
+                    <div class="post-meta">
+                        <span id="post-author">By Author</span>
+                        <span id="post-date">Date</span>
+                        <span id="post-category">Category</span>
+                    </div>
+                </header>
+                
+                <figure class="post-image">
+                    <img id="post-img" src="" alt="">
+                    <div id="post-video-container" style="margin-top:20px;"></div>
+                </figure>
+                
+                <div class="post-content" id="post-content">
+                    <p>Loading content...</p>
+                </div>
+                
+                <div class="post-actions">
+                    <button class="action-btn like-btn" id="like-btn">
+                        <i class="fas fa-thumbs-up"></i>
+                        <span id="like-count">0</span>
+                    </button>
+                    <button class="action-btn dislike-btn" id="dislike-btn">
+                        <i class="fas fa-thumbs-down"></i>
+                        <span id="dislike-count">0</span>
+                    </button>
+                    <button class="action-btn comment-btn" id="comment-btn">
+                        <i class="fas fa-comment"></i>
+                        <span id="comment-count">0</span>
+                    </button>
+                    <button class="action-btn share-btn" id="share-btn">
+                        <i class="fas fa-share-alt"></i>
+                        Share
+                    </button>
+                </div>
+            </article>
+            
+            <!-- Social Share Buttons -->
+            <div class="social-share">
+                <h3>Share this post:</h3>
+                <div class="share-buttons">
+                    <a href="#" class="share-btn facebook" id="fb-share">
+                        <i class="fab fa-facebook-f"></i>
+                        Facebook
+                    </a>
+                    <a href="#" class="share-btn twitter" id="twitter-share">
+                        <i class="fab fa-twitter"></i>
+                        Twitter
+                    </a>
+                    <a href="#" class="share-btn whatsapp" id="whatsapp-share">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Comment Section -->
+            <section class="comments-section">
+                <h2>Comments (<span id="total-comments">0</span>)</h2>
+                
+                <form class="comment-form" id="comment-form">
+                    <textarea placeholder="Write your comment..." required></textarea>
+                    <button type="submit">Post Comment</button>
+                </form>
+                
+                <div class="comments-list" id="comments-list">
+                    <!-- Comments will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div id="profile-picture-container" style="text-align:center; margin-bottom:20px;"></div>
+                    <h3>About Silent Voice Nepal</h3>
+                    <p>Welcome to Silent Voice Nepal — a platform dedicated to sharing news, opinions, and updates from across Nepal. Our mission is to inform, inspire, and connect the community by giving voice to stories that matter. Follow us on Facebook: <a href="https://www.facebook.com/silentvoicenepal">https://www.facebook.com/silentvoicenepal</a>, contact us at <a href="mailto:silentvoice.np@gmail.com">silentvoice.np@gmail.com</a>.</p>
+                    <p style="margin-top:15px; padding:12px; background:linear-gradient(135deg, #d90429 0%, #8b0000 100%); border-radius:8px; text-align:center; box-shadow:0 4px 15px rgba(217,4,41,0.3); white-space:nowrap;"><strong style="color:#ffffff; font-size:1.1em; letter-spacing:0.5px;">✨ Created by <span style="color:#ffd700; font-weight:700; text-shadow:2px 2px 4px rgba(0,0,0,0.3);">Dhanraj Sah</span> ✨</strong></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/silentvoicenepal" target="_blank" title="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/silentvoicenepal" target="_blank" title="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Silent Voice Nepal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/post.js"></script>
+    <!-- Firebase Initialization -->
+    <script>
+        // Your web app's Firebase configuration
+        // TODO: Replace with your actual Firebase config
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "your-project-id.firebaseapp.com",
+            databaseURL: "https://your-project-id-default-rtdb.firebaseio.com",
+            projectId: "your-project-id",
+            storageBucket: "your-project-id.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+    </script>
+</body>
+</html>

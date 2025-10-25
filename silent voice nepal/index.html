@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Silent Voice Nepal - Youth and Awareness News Platform">
+    <title>Silent Voice Nepal - Youth and Awareness News</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <!-- Website Banner -->
+    <div id="website-banner-container"></div>
+    
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Silent Voice Nepal</a></h1>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search news...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="theme-toggle">
+                    <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="category.html?cat=national">National</a></li>
+                <li><a href="category.html?cat=sports">Sports</a></li>
+                <li><a href="category.html?cat=education">Education</a></li>
+                <li><a href="category.html?cat=entertainment">Entertainment</a></li>
+                <li><a href="category.html?cat=technology">Technology</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breaking News Ticker -->
+    <div class="breaking-news">
+        <div class="container">
+            <span class="breaking-label">BREAKING NEWS</span>
+            <marquee behavior="scroll" direction="left" id="breaking-news-ticker">
+                Loading latest news...
+            </marquee>
+        </div>
+    </div>
+
+    <!-- Featured Post Section -->
+    <section class="featured-post" id="featured-post-section" style="display:none;">
+        <div class="container">
+            <div class="featured-content">
+                <div class="featured-image">
+                    <img id="featured-img" src="" alt="">
+                    <span class="featured-badge">LATEST</span>
+                </div>
+                <div class="featured-text">
+                    <span class="featured-category" id="featured-category"></span>
+                    <h2 class="featured-title" id="featured-title"></h2>
+                    <p class="featured-excerpt" id="featured-excerpt"></p>
+                    <div class="featured-meta">
+                        <span id="featured-author"></span>
+                        <span id="featured-date"></span>
+                    </div>
+                    <a href="#" class="featured-btn" id="featured-btn">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <section class="trending-section">
+                <h2 class="section-title">Trending <i class="fas fa-fire"></i></h2>
+                <div class="trending-posts">
+                    <!-- Trending posts will be loaded here -->
+                </div>
+            </section>
+
+            <section class="latest-news">
+                <h2 class="section-title">Latest News</h2>
+                <div class="news-grid" id="news-grid">
+                    <!-- News posts will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Newsletter Subscription -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to our Newsletter</h2>
+            <p>Stay updated with the latest news from Silent Voice Nepal</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div id="profile-picture-container" style="text-align:center; margin-bottom:20px;"></div>
+                    <h3>About Silent Voice Nepal</h3>
+                    <p>Welcome to Silent Voice Nepal — a platform dedicated to sharing news, opinions, and updates from across Nepal. Our mission is to inform, inspire, and connect the community by giving voice to stories that matter. Follow us on Facebook: <a href="https://www.facebook.com/silentvoicenepal">https://www.facebook.com/silentvoicenepal</a>, contact us at <a href="mailto:silentvoice.np@gmail.com">silentvoice.np@gmail.com</a>.</p>
+                    <p style="margin-top:15px; padding:12px; background:linear-gradient(135deg, #d90429 0%, #8b0000 100%); border-radius:8px; text-align:center; box-shadow:0 4px 15px rgba(217,4,41,0.3); white-space:nowrap;"><strong style="color:#ffffff; font-size:1.1em; letter-spacing:0.5px;">✨ Created by <span style="color:#ffd700; font-weight:700; text-shadow:2px 2px 4px rgba(0,0,0,0.3);">Dhanraj Sah</span> ✨</strong></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/silentvoicenepal" target="_blank" title="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/silentvoicenepal" target="_blank" title="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Silent Voice Nepal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <!-- Firebase Initialization -->
+    <script>
+        // Your web app's Firebase configuration
+        // TODO: Replace with your actual Firebase config
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "your-project-id.firebaseapp.com",
+            databaseURL: "https://your-project-id-default-rtdb.firebaseio.com",
+            projectId: "your-project-id",
+            storageBucket: "your-project-id.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+    </script>
+</body>
+</html>

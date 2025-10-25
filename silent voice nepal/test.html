@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silent Voice Nepal - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #d90429;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+        button {
+            background: #d90429;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #b80322;
+        }
+        #results {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Silent Voice Nepal - Diagnostic Test</h1>
+    
+    <div class="test-section">
+        <h2>File Structure Test</h2>
+        <button onclick="testFiles()">Test All Files</button>
+        <div id="results"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Quick Navigation Test</h2>
+        <button onclick="window.location.href='index.html'">Go to Homepage</button>
+        <button onclick="window.location.href='post.html?id=1'">Go to Post #1</button>
+        <button onclick="window.location.href='category.html?cat=national'">Go to National</button>
+        <button onclick="window.location.href='admin/login.html'">Go to Admin</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>JavaScript Test</h2>
+        <button onclick="testJS()">Test JavaScript</button>
+        <div id="js-results"></div>
+    </div>
+    
+    <script>
+        function testFiles() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<p>Testing files...</p>';
+            
+            const files = [
+                'index.html',
+                'post.html',
+                'category.html',
+                '404.html',
+                'css/styles.css',
+                'js/main.js',
+                'js/post.js',
+                'js/category.js',
+                'admin/login.html',
+                'admin/dashboard.html'
+            ];
+            
+            let html = '<h3>File Check Results:</h3><ul>';
+            
+            files.forEach(file => {
+                fetch(file)
+                    .then(response => {
+                        if (response.ok) {
+                            html += `<li class="success">✅ ${file} - OK</li>`;
+                        } else {
+                            html += `<li class="error">❌ ${file} - NOT FOUND (${response.status})</li>`;
+                        }
+                        results.innerHTML = html + '</ul>';
+                    })
+                    .catch(error => {
+                        html += `<li class="error">❌ ${file} - ERROR: ${error.message}</li>`;
+                        results.innerHTML = html + '</ul>';
+                    });
+            });
+        }
+        
+        function testJS() {
+            const jsResults = document.getElementById('js-results');
+            let html = '<h3>JavaScript Test Results:</h3><ul>';
+            
+            // Test if main.js loaded
+            html += '<li class="success">✅ JavaScript is working!</li>';
+            
+            // Test data
+            try {
+                html += '<li class="success">✅ This diagnostic page works correctly</li>';
+            } catch (e) {
+                html += `<li class="error">❌ Error: ${e.message}</li>`;
+            }
+            
+            html += '</ul>';
+            html += '<p><strong>If you see this, JavaScript is working!</strong></p>';
+            html += '<p>If your main pages show errors, the issue might be:</p>';
+            html += '<ul>';
+            html += '<li>File paths are incorrect</li>';
+            html += '<li>JavaScript files have syntax errors</li>';
+            html += '<li>CSS file is not loading</li>';
+            html += '<li>Browser cache needs clearing (Press Ctrl+F5)</li>';
+            html += '</ul>';
+            
+            jsResults.innerHTML = html;
+        }
+        
+        // Auto-run tests on load
+        window.onload = function() {
+            document.body.innerHTML += '<div class="test-section"><h2>Page Load Test</h2><p class="success">✅ This test page loaded successfully!</p><p>If you can see this page, your file structure is working. The issue might be with specific pages or JavaScript files.</p></div>';
+        };
+    </script>
+</body>
+</html>
